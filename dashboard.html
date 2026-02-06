@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Churn Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<!-- Loader -->
+<div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Processing data, please wait...</p>
+</div>
+
+<div class="container-fluid main-bg">
+
+    <h1 class="text-center title">Customer Churn Prediction Dashboard</h1>
+
+    <!-- Upload Card -->
+    <div class="glass-card">
+        <h4 class="mb-3">
+            <i class="fa-solid fa-upload"></i> Upload Customer CSV
+        </h4>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data"
+              onsubmit="showLoader()">
+            <input type="file" name="file" class="form-control" required>
+            <button type="submit" class="btn btn-glow mt-3">
+                Upload & Predict
+            </button>
+        </form>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row mb-4 text-center">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">0</div>
+                <div class="stat-label">
+                    <i class="fa-solid fa-users"></i> Total Customers
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-number" id="churnYes">0</div>
+                <div class="stat-label">
+                    <i class="fa-solid fa-triangle-exclamation"></i> High Churn Risk
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-number" id="churnNo">0</div>
+                <div class="stat-label">
+                    <i class="fa-solid fa-shield"></i> Low Churn Risk
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphs (hidden until upload) -->
+    <div id="graphsSection" style="display:none;">
+        <h3 class="section-title">Analytics</h3>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <img src="{{ url_for('static', filename='graphs/churn_distribution.png') }}"
+                     class="graph-img">
+            </div>
+            <div class="col-md-4 mb-3">
+                <img src="{{ url_for('static', filename='graphs/plan_vs_churn.png') }}"
+                     class="graph-img">
+            </div>
+            <div class="col-md-4 mb-3">
+                <img src="{{ url_for('static', filename='graphs/usage_vs_churn.png') }}"
+                     class="graph-img">
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 10% Table -->
+    <h3 class="section-title mt-5">Top 10% High‑Risk Customers</h3>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Plan Type</th>
+                <th>Churn Risk</th>
+                <th>Prediction</th>
+                <th>Reason</th>
+            </tr>
+        </thead>
+        <tbody id="topRiskTable"></tbody>
+    </table>
+
+    <!-- Download -->
+    <div class="text-center mt-4">
+        <a href="/download" class="btn btn-glow">
+            <i class="fa-solid fa-download"></i> Download Results CSV
+        </a>
+    </div>
+
+</div>
+
+<!-- ✅ ONLY JS FILE (no inline JS here) -->
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
